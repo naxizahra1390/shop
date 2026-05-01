@@ -32,13 +32,24 @@ class Ui_Find_Person(object):
             self.lineEdit_Id_3.setText("")
             self.lineEdit_Name_3.setText("")
 
-            self.data = self.db.read_costumer_by_id_name(cid,cname)
-            print(self.data)
+            self.details = self.db.read_costumer_by_id_name(cid,cname)
+            print(self.details)
             
-            if self.data == []:
-                self.label_Msg.setText(self.data.get("msg"))
+            if  self.details["status"] : 
+                self.data = [
+                {
+                    "id" : d[0],
+                    "name" : d[1],
+                    "fid" : d[2],
+                    "pid" : d[3],
+                }
+                for d in self.details]
+
+                self.label_Msg.setText(f"👥 {len(self.details)} Costumer(s) Found")
+
             else:
-                self.label_Msg.setText(f"👥 {len(self.data)} Costumer(s) Found")
+                self.label_Msg.setText(self.details["msg"])
+          
         self.showtable()
 
     def showtable(self):
@@ -138,6 +149,8 @@ class Ui_Find_Person(object):
         self.lineEdit_Id_3 = QtWidgets.QLineEdit(self.layoutWidget_2)
         self.lineEdit_Id_3.setObjectName("lineEdit_Id_3")
         self.horizontalLayout_6.addWidget(self.lineEdit_Id_3)
+        self.lineEdit_Id_3.setText("1")
+        self.lineEdit_Name_3.setText("mina")
         self.mySignals()
         self.retranslateUi(Dialog)
         QtCore.QMetaObject.connectSlotsByName(Dialog)

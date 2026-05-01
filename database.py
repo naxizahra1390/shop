@@ -37,12 +37,6 @@ class CRUD:
                 except requests.exceptions.RequestException as e:
                     return {"msg" : "Connection Error\n(No Api Connected)! ", "status" : False, }
 
-                    
-                    
-                    
-                  
-       
- 
 
     def new_product(self,pname,price):
       
@@ -53,39 +47,32 @@ class CRUD:
             "price" : price
         }
 
-        try:
+        response = requests.post(url,json=product_data)
 
-            response = requests.post(url,json=product_data)
-
-            if response.status_code == 200 :
-                return True
-            
-            elif response.status_code == 406 :
-                raise AlreadyExistsError 
+        if response.status_code == 200 :
+            return True
+                
+        elif response.status_code == 406 :
+            raise AlreadyExistsError 
         
-            else:
-                response.raise_for_status() 
+        else:
+            response.raise_for_status() 
 
-        except  requests.exceptions.RequestException as e:
-
-            raise ConnectionError(f"OMG there is a BIG BUG {e}")
         
         
 
     def read_all_products(self):
         url = f"{self.api_url}/product/"
         response = requests.get(url)
-        try:
-            if response.status_code == 200:
-
+        
+        if response.status_code == 200:
                 data = response.json()
                 products = [ (d["id"], d["pname"], d["price"]) for d in data]
                 return products
 #For here we want to show the raise_for_status so that the program doesnt crash. show the msg using error.ui 
-            else : 
-                response.raise_for_status()
-        except requests.exceptions.HTTPError as e : 
-            raise 
+        else : 
+                response.raise_for_status() #?
+
 
 
 
@@ -97,10 +84,7 @@ class CRUD:
             "cname" : name,
             "phone" : phone,
             "photo" : photo
-
         }
-
-       
 
         response = requests.post(url,json=customer_data)
         
@@ -112,7 +96,7 @@ class CRUD:
         elif response.status_code == 422 : 
             return {"msg" : "Fields Empty", "status" : False }
            
-
+# ? error handling
         
 
     
@@ -208,7 +192,7 @@ class CRUD:
             details = response.json()
             return details
         
-    
+    # error handlin 
         
     def read_factor(self,factor_id,cname):
         url = f"{self.api_url}/factor/{factor_id}/{cname}"
@@ -256,18 +240,20 @@ class CRUD:
         url = f"{self.api_url}/costumer/{cname}/{cid}"
 
         response = requests.get(url)
+        print(response.status_code)
 
         if response.status_code == 200:     
-            data = response.json()
-            print(data)
-            details = [ (data["id"], data["cname"], data["fid"], data["pid"])]
+            details = response.json()
+            print(details)
             return details
 
         elif response.status_code == 404:
-            return {"msg" : "Customer Not Found"}
+            return {"msg" : "Customer Not Found", "status" : False}
 
         elif response.status_code == 422:
             return {"msg" : "Wrong Data"}
+        else :
+            return {"msg" : response.text}
 
        
         
@@ -281,11 +267,16 @@ class CRUD:
         
     
     def read_username_pass(self,uname,password):
-        url = f"{self.api_url}/user/{uname}/{password}"
+        url = f"{self.api_url}/user/login/"
 
-        response = requests.get(url)
+        login = {
+            "username" : uname,
+            "password" : password
+        }
+
+        response = requests.post(url=url, json=login)
       
-        print(f"from db : {response.json()}")
+    
         if response.status_code == 200 :
             return {"result" : response.json(),"status" : True}
 

@@ -23,9 +23,9 @@ class Ui_login(object):
 
 
     def login(self,):
-       
         myPass = self.lineEditPassword.text()
         myUser = self.lineEditUserName.text()
+
         
         user_data = self.db.read_username_pass(uname=myUser,password=myPass)
         print(f":user data {user_data}")
@@ -81,6 +81,9 @@ class Ui_login(object):
         self.label.setGeometry(QtCore.QRect(60, 20, 100, 16))
         self.label.setObjectName("label")
         self.label_2 = QtWidgets.QLabel(Dialog)
+        # ========================================================================
+        self.lineEditPassword.setText("nazanin")
+        self.lineEditPassword.setText("1390N@zi")
        
         self.label_2.setGeometry(QtCore.QRect(60, 50, 100, 16))
         self.label_2.setObjectName("label_2")

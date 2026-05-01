@@ -31,7 +31,7 @@ class Ui_Open(object):
             customers = len([details["cid"]])
             self.labelMSG.setText(f"{customers} Result Found")
             self.data = [(details["cid"],details["cname"],details["fid"],details["date"],details["total"])]
-            print(f"self.data reports from open.py : {self.data} ")
+            
 
             self.show_table()
 
