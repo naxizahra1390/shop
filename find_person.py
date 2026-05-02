@@ -32,18 +32,19 @@ class Ui_Find_Person(object):
             self.lineEdit_Id_3.setText("")
             self.lineEdit_Name_3.setText("")
 
-            self.details = self.db.read_costumer_by_id_name(cid,cname)
+            self.details = self.db.read_costumer_by_id(cid)
             print(self.details)
             
-            if  self.details["status"] : 
+            if  self.details : 
                 self.data = [
-                {
-                    "id" : d[0],
-                    "name" : d[1],
-                    "fid" : d[2],
-                    "pid" : d[3],
-                }
-                for d in self.details]
+                
+                    str(self.details["id"]),
+                    self.details["cname"],
+                    str(self.details["fid"]),
+                    str(self.details["pid"]),
+                
+                ]
+                print(self.data)    
 
                 self.label_Msg.setText(f"👥 {len(self.details)} Costumer(s) Found")
 
@@ -79,6 +80,7 @@ class Ui_Find_Person(object):
             self.tableWidget_PersonFind.setHorizontalHeaderItem(col, item)
 
         for row, row_txt in enumerate(self.data):
+            print(f"index : {row} --> text : {row_txt}")
             for col, col_txt in enumerate (row_txt):
                 item = QtWidgets.QTableWidgetItem()
                 item.setFont(font)

@@ -236,8 +236,8 @@ class CRUD:
     
     
 # THIS ONE HERE : DO IT (FIX THE QUERY IN FASTAPI )
-    def read_costumer_by_id_name(self,cid,cname):
-        url = f"{self.api_url}/costumer/{cname}/{cid}"
+    def read_costumer_by_id(self,cid,):
+        url = f"{self.api_url}/costumer/{cid}"
 
         response = requests.get(url)
         print(response.status_code)
