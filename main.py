@@ -20,7 +20,7 @@ class Ui_MainWindow(QMainWindow):
         self.db = CRUD()
         self.factor =[]
         self.products = [{'id': i, 'Name': n, 'Fee': f} for i, n, f in self.db.read_all_products()]
-        self.products.insert(0,{"Name" : "Select one" , "Fee" : "0" , "id": -1 })
+        self.products.insert(0,{"Name" : "Select one" , "Fee" : "0" , "id": 0})
         self.costumer_id = -1
         self.factor_id = -1
 
@@ -28,6 +28,7 @@ class Ui_MainWindow(QMainWindow):
         self.comboBoxTName = QtWidgets.QComboBox(self.layoutWidget)
         self.comboBoxTName.setMinimumSize(QtCore.QSize(300, 0))
         self.comboBoxTName.setObjectName("comboBoxTName")
+
         for item in self.products:
            self.comboBoxTName.addItem(item["Name"])
         
@@ -57,7 +58,7 @@ class Ui_MainWindow(QMainWindow):
             self.factor.clear()
             self.setWindowTitle(f"factor_id : {self.factor_id}")
             data = self.db.read_factor_details(self.factor_id)
-            print(data)
+
             self.factor = [
                 {"id" : d["id"],"Name":d["Name"],"Fee":d["Fee"],"No":d["No"],"Sum":d["Sum"]}
                 for d in data
@@ -86,8 +87,11 @@ class Ui_MainWindow(QMainWindow):
     def done(self,Dialog):
         self.products.clear()
         self.products = [{'id': i, 'Name': n, 'Fee': f} for i, n, f in self.db.read_all_products()]
-
         self.comboBoxTName.clear()
+
+        if self.products[0]["id"] == 1 :
+            self.comboBoxTName.addItem("Select one")
+
         for p in self.products:
             self.comboBoxTName.addItem(p["Name"])
         Dialog.close()
@@ -167,27 +171,48 @@ class Ui_MainWindow(QMainWindow):
         self.show_table()
 
 
-    def save (self):
+    def save(self):
         self.pushbottunSave.setEnabled(False)
         total = int(self.lineEditTotal.text())
         mydate = datetime.datetime.now()
         newdate = mydate.isoformat()
-        if self.factor_id== -1 : #NewFACTOR 
+
+        if self.factor_id == -1 and self.costumer_id >= 1:  # New FACTOR
             self.factor_id = self.db.add_new_factor(
-                cid = self.costumer_id,
-                date = newdate,
-                total = total,
+                cid=self.costumer_id,
+                date=newdate,
+                total=total,
             )
             self.setWindowTitle(f"factor_id : {self.factor_id}")
-        
+
+        elif self.factor_id == -1 and self.costumer_id == -1:
+            DialogError = QtWidgets.QDialog()
+            ui = Ui_Error(
+                msg="Pls create the Customer First \n Go to Customer at top",
+                title="No Customer to buy"
+            )
+            ui.setupUi(DialogError)
+            result = DialogError.exec()
+
+            if result == 1:
+                self.newp_Create()
+                self.pushbottunSave.setEnabled(True)
+            else:
+                Ui_Error(msg="These Information wont get saved", title="Not Saved ")
+            return   # stop function here
+
         else:
-            self.db.update_factor(factor_id=self.factor_id,total=self.lineEditTotal.text())
-            self.db.del_factor_details(factor_id = self.factor_id )
-        
+            self.db.update_factor(
+                factor_id=self.factor_id,
+                total=self.lineEditTotal.text()
+            )
+            self.db.del_factor_details(factor_id=self.factor_id)
+
+        # runs once
         details = [(self.factor_id, d['id'], d['Fee'], d['No'], d["Sum"]) for d in self.factor]
-        print(f"details from main.py : {details}")
-        self.db.add_factor_details(data_list = details )
+        self.db.add_factor_details(data_list=details)
         self.pushbottunSave.setEnabled(False)
+
 
     def  btnAddActive(self):
         index = self.comboBoxTName.currentIndex()
@@ -461,22 +486,12 @@ if __name__ == "__main__":
 
     tables = db.create_tables()
     if tables["status"] == False:
+            
             DialogError = QtWidgets.QDialog()
             ui = Ui_Error(msg=tables["msg"],title="Server Error")
             ui.setupUi(DialogError)
-
-            def On_Ok () :
-                DialogError.accept()
-
-            def On_cancel():
-                DialogError.reject()
-
-            ui.pushButton.clicked.connect(On_Ok)
-            ui.pushButton_2.clicked.connect(On_cancel)
             DialogError.exec()
             
-            
-       
     else : 
         ui_login = Ui_login()
         ui_login.setupUi(Dialog)

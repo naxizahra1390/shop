@@ -19,42 +19,35 @@ class Ui_login(object):
         ui.setupUi(Dialog)
         Dialog.exec_()
      
-        
-
-
     def login(self,):
         myPass = self.lineEditPassword.text()
         myUser = self.lineEditUserName.text()
 
-        
         user_data = self.db.read_username_pass(uname=myUser,password=myPass)
-        print(f":user data {user_data}")
-
         
         if myPass == "":
             self.labelMSG.setText("pls Enter ur password")
             self.labelMSG.setVisible(True)
+
         elif myUser == "":
             self.labelMSG.setText("pls Enter ur username")
             self.labelMSG.setVisible(True)
+
         else:
             if user_data["status"] == True:
                 self.labelMSG.setText("Logged in Sucessfully")
                 self.labelMSG.setVisible(True)
                 self.dialog.accept()
+
             else: 
                 if user_data["status"] == False:
                     self.counter += 1
                     self.labelMSG.setText("Incorrect Username and Password!retry ...  ")
                     self.labelMSG.setVisible(True)
+
                     if self.counter >= 3 :
                         self.dialog.reject()
-               
-
-        
             
-
-
     def setupUi(self, Dialog):
         self.dialog = Dialog
         Dialog.setObjectName("Dialog")
@@ -81,10 +74,6 @@ class Ui_login(object):
         self.label.setGeometry(QtCore.QRect(60, 20, 100, 16))
         self.label.setObjectName("label")
         self.label_2 = QtWidgets.QLabel(Dialog)
-        # ========================================================================
-        self.lineEditPassword.setText("nazanin")
-        self.lineEditPassword.setText("1390N@zi")
-       
         self.label_2.setGeometry(QtCore.QRect(60, 50, 100, 16))
         self.label_2.setObjectName("label_2")
         self.labelMSG = QtWidgets.QLabel(Dialog)

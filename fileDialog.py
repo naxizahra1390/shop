@@ -25,8 +25,7 @@ class FileOpenDialog(QWidget):
             directory="",
             filter="Text Files (*.txt);;All Files (*)"
         )
-        if files:
-            print(files)
+     
 
     # Save file dialog
     def saveFileDialog(self):

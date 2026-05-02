@@ -21,7 +21,6 @@ class Ui_Open(object):
         cname = self.lineEditCostumer.text().strip()
 
         details = self.db.read_factor(fid,cname)
-        print(f"details reports from open.py : {details} ")
 
         if details.get('status') == False:
             self.labelMSG.setText(details.get("msg"))

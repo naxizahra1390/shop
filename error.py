@@ -7,7 +7,19 @@ class Ui_Error(object):
         self.title = title
         self.code = code 
 
+    def mySignals(self):
+            self.pushButton.clicked.connect(self.On_Ok)
+            self.pushButton_2.clicked.connect(self.On_cancel)
+
+    def On_Ok (self) :
+        self.dialog.accept()
+
+    def On_cancel(self):
+        self.dialog.reject()
+
+
     def setupUi(self, Dialog):
+        self.dialog = Dialog
         Dialog.setObjectName("Dialog")
         Dialog.resize(400, 276)
         self.label_server = QtWidgets.QLabel(Dialog)
@@ -42,7 +54,7 @@ class Ui_Error(object):
         self.pushButton_2 = QtWidgets.QPushButton(Dialog)
         self.pushButton_2.setGeometry(QtCore.QRect(310, 230, 75, 23))
         self.pushButton_2.setObjectName("pushButton_2")
-
+        self.mySignals()
         self.retranslateUi(Dialog)
         QtCore.QMetaObject.connectSlotsByName(Dialog)
 

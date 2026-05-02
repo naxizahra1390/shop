@@ -201,15 +201,12 @@ class CRUD:
 
         if response.status_code == 200:     
             data = response.json()
-            print(f"data reports from open.py : {data} ")
             return data
 
         elif response.status_code == 404:
-            print(f"Raw response content: {response.text}")
             return {"msg" : "Factor Not Found", "status" : False}
 
         elif response.status_code == 422:
-            print("UnprocessableContentError")
             raise UnprocessableContentError
 
     
@@ -236,24 +233,22 @@ class CRUD:
     
     
 # THIS ONE HERE : DO IT (FIX THE QUERY IN FASTAPI )
-    def read_costumer_by_id(self,cid,):
-        url = f"{self.api_url}/costumer/{cid}"
+    def read_costumer_by_id(self,cname,):
+        url = f"{self.api_url}/costumer/{cname}"
 
         response = requests.get(url)
-        print(response.status_code)
 
         if response.status_code == 200:     
             details = response.json()
-            print(details)
-            return details
+            return {"result" : details , "status" : True}
 
         elif response.status_code == 404:
-            return {"msg" : "Customer Not Found", "status" : False}
+            return {"result" : " Not Found", "status" : False}
 
         elif response.status_code == 422:
-            return {"msg" : "Wrong Data"}
+            return {"result" : "Wrong Data", "status" : False}
         else :
-            return {"msg" : response.text}
+            return {"result" : response.text,  "status" : False}
 
        
         
