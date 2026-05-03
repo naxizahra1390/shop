@@ -20,7 +20,7 @@ class Ui_MainWindow(QMainWindow):
         self.db = CRUD()
         self.factor =[]
         self.products = [{'id': i, 'Name': n, 'Fee': f} for i, n, f in self.db.read_all_products()]
-        self.products.insert(0,{"Name" : "Select one" , "Fee" : "0" , "id": 0})
+        self.products.insert(0,{"Name" : "Select one" , "Fee" : "0" , "id": -1})
         self.costumer_id = -1
         self.factor_id = -1
 
@@ -28,7 +28,6 @@ class Ui_MainWindow(QMainWindow):
         self.comboBoxTName = QtWidgets.QComboBox(self.layoutWidget)
         self.comboBoxTName.setMinimumSize(QtCore.QSize(300, 0))
         self.comboBoxTName.setObjectName("comboBoxTName")
-
         for item in self.products:
            self.comboBoxTName.addItem(item["Name"])
         
@@ -88,9 +87,7 @@ class Ui_MainWindow(QMainWindow):
         self.products.clear()
         self.products = [{'id': i, 'Name': n, 'Fee': f} for i, n, f in self.db.read_all_products()]
         self.comboBoxTName.clear()
-
-        if self.products[0]["id"] == 1 :
-            self.comboBoxTName.addItem("Select one")
+        self.products.insert(0,{"Name" : "Select one" , "Fee" : "0" , "id": -1})
 
         for p in self.products:
             self.comboBoxTName.addItem(p["Name"])
@@ -109,17 +106,22 @@ class Ui_MainWindow(QMainWindow):
         phone = ui.lineEditMobile.text()
         photo = ui.fpic
 
-        if cname :
-      
-                result = self.db.add_new_costumer(cname,phone,photo) 
-                if result.get("status") == True : 
-                    self.costumer_id = result.get("cid")# we put it here so that we can save it 
-                    self.lineEditCustomerName.setText(cname)
-                    self.setWindowTitle(f'Costumer : {cname} id = {self.costumer_id}')
-                    di.close()
-                else :
-                    ui.label_msg.setText(result.get("msg"))
-          
+        result = ui.check_phone(phone)
+        if result  : 
+
+            if cname and phone:
+        
+                    result = self.db.add_new_costumer(cname,phone,photo) 
+
+                    if result.get("status") == True : 
+                        self.costumer_id = result.get("cid")# we put it here so that we can save it 
+                        self.lineEditCustomerName.setText(cname)
+                        self.setWindowTitle(f'Costumer : {cname} id = {self.costumer_id}')
+                        di.close()
+
+                    else :
+                        ui.label_msg.setText(result.get("msg"))
+ 
 
 
 

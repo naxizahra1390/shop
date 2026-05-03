@@ -9,8 +9,38 @@ class Ui_newPerson(object):
     def mySignals(self):
         self.toolButtonOpen.clicked.connect(self.open_pic)
        
- 
-  
+    def check_phone(self,phone ):
+        import re
+        count = 0
+        special = "!@#$%^&*"
+
+        
+        pattern = r"^09[0-9]{9}$"
+
+        if re.fullmatch(pattern,phone):
+            self.label_msg.setText("Valid")
+            return True
+                    
+        if len(phone) != 11 :
+            self.label_msg.setText("Number must be 11 digits")
+            return False
+            
+        if phone [:2] != "09":
+            self.label_msg.setText("Number must start with 09")
+            return False
+
+        if any(c in special for c in phone) :
+            self.label_msg.setText("Number mustnt have !@#$%^&*")
+            return False
+
+        self.label_msg.setText("Invalid phone number")
+        return False
+   
+
+            
+            
+        
+        
     
     def open_pic(self):
         self.fod = FileOpenDialog()
@@ -64,8 +94,10 @@ class Ui_newPerson(object):
         self.label_2 = QtWidgets.QLabel(self.widget)
         self.label_2.setObjectName("label_2")
         self.gridLayout.addWidget(self.label_2, 1, 0, 1, 1)
-        self.label_msg = QtWidgets.QLabel("",self.widget) 
-        self.label_msg.move(50,80)
+        self.label_msg = QtWidgets.QLabel("", self.widget)
+        self.label_msg.setWordWrap(True)           # allows long text
+        self.label_msg.setMinimumWidth(200)        # optional
+        self.gridLayout.addWidget(self.label_msg, 3, 0, 1, 2)
         self.lineEditMobile = QtWidgets.QLineEdit(self.widget)
         self.lineEditMobile.setObjectName("lineEditMobile")
         self.gridLayout.addWidget(self.lineEditMobile, 1, 1, 1, 1)

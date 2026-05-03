@@ -26,22 +26,30 @@ class Ui_Find_Person(object):
         else :
             self.lineEdit_Name.setText("")
 
-            self.details = self.db.read_costumer_by_id(cname)
+            self.details = self.db.read_costumer_by_name(cname)
+        
+           
             
-            if  self.details["status"] == True : 
-                self.data = [
-                    tuple(self.details['result'].values())
-                ]
-                
-                self.label_Msg.setText(f"👥 {len(self.data)} Costumer(s) Found")
-
+            if "msg" in self.details: 
+                self.label_Msg.setText(self.details["msg"])
+        
             else:
-                self.label_Msg.setText(self.details["result"])
+                self.data = [
+                    tuple(customer.values())
+                    for customer in self.details
+                    ]
+           
+                
+
+                self.label_Msg.setText(f"👥 {len(self.data)} Costumer(s) Found")
+                
+
+                
           
         self.showtable()
 
     def showtable(self):
-        columns = ["ID","Name","Factor ID","Product ID"]
+        columns = ["ID","Name","Phone number","Photo"]
         rowCount = len(self.data)
 
         self.tableWidget_PersonFind.setColumnCount(4)

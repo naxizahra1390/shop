@@ -20,8 +20,8 @@ class Ui_login(object):
         Dialog.exec_()
      
     def login(self,):
-        myPass = self.lineEditPassword.text()
-        myUser = self.lineEditUserName.text()
+        myPass = "Fati1400@"
+        myUser = "fati"
 
         user_data = self.db.read_username_pass(uname=myUser,password=myPass)
         

@@ -93,6 +93,7 @@ class CRUD:
             data = response.json()
             last_cid = data.get("id")
             return {"cid" : last_cid,"status" : True}
+        
         elif response.status_code == 422 : 
             return {"msg" : "Fields Empty", "status" : False }
            
@@ -233,22 +234,29 @@ class CRUD:
     
     
 # THIS ONE HERE : DO IT (FIX THE QUERY IN FASTAPI )
-    def read_costumer_by_id(self,cname,):
+    def read_costumer_by_name(self,cname,):
         url = f"{self.api_url}/costumer/{cname}"
 
         response = requests.get(url)
 
-        if response.status_code == 200:     
-            details = response.json()
-            return {"result" : details , "status" : True}
-
+        if response.status_code == 200 :
+            customer = response.json()
+            return [{
+                "id" : details["id"],
+                "cname" : details["cname"],
+                "phone" : details["phone"],
+                "photo" : details["photo"]
+                
+                }for details in customer]
+        
         elif response.status_code == 404:
-            return {"result" : " Not Found", "status" : False}
+            return {"msg" : "Not Found"}
+        
+        else:
+            return {"msg" : response.text}
+        
+        
 
-        elif response.status_code == 422:
-            return {"result" : "Wrong Data", "status" : False}
-        else :
-            return {"result" : response.text,  "status" : False}
 
        
         
