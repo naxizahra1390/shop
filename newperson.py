@@ -95,8 +95,8 @@ class Ui_newPerson(object):
         self.label_2.setObjectName("label_2")
         self.gridLayout.addWidget(self.label_2, 1, 0, 1, 1)
         self.label_msg = QtWidgets.QLabel("", self.widget)
-        self.label_msg.setWordWrap(True)           # allows long text
-        self.label_msg.setMinimumWidth(200)        # optional
+        self.label_msg.setWordWrap(True)          
+        self.label_msg.setMinimumWidth(200)        
         self.gridLayout.addWidget(self.label_msg, 3, 0, 1, 2)
         self.lineEditMobile = QtWidgets.QLineEdit(self.widget)
         self.lineEditMobile.setObjectName("lineEditMobile")

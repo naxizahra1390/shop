@@ -114,7 +114,7 @@ class Ui_MainWindow(QMainWindow):
                     result = self.db.add_new_costumer(cname,phone,photo) 
 
                     if result.get("status") == True : 
-                        self.costumer_id = result.get("cid")# we put it here so that we can save it 
+                        self.costumer_id = result.get("cid") 
                         self.lineEditCustomerName.setText(cname)
                         self.setWindowTitle(f'Costumer : {cname} id = {self.costumer_id}')
                         di.close()
@@ -179,7 +179,7 @@ class Ui_MainWindow(QMainWindow):
         mydate = datetime.datetime.now()
         newdate = mydate.isoformat()
 
-        if self.factor_id == -1 and self.costumer_id >= 1:  # New FACTOR
+        if self.factor_id == -1 and self.costumer_id >= 1:
             self.factor_id = self.db.add_new_factor(
                 cid=self.costumer_id,
                 date=newdate,
@@ -201,7 +201,7 @@ class Ui_MainWindow(QMainWindow):
                 self.pushbottunSave.setEnabled(True)
             else:
                 Ui_Error(msg="These Information wont get saved", title="Not Saved ")
-            return   # stop function here
+            return  
 
         else:
             self.db.update_factor(
@@ -210,7 +210,6 @@ class Ui_MainWindow(QMainWindow):
             )
             self.db.del_factor_details(factor_id=self.factor_id)
 
-        # runs once
         details = [(self.factor_id, d['id'], d['Fee'], d['No'], d["Sum"]) for d in self.factor]
         self.db.add_factor_details(data_list=details)
         self.pushbottunSave.setEnabled(False)
@@ -459,13 +458,12 @@ class Ui_MainWindow(QMainWindow):
         self.setWindowTitle(_translate("self", "ShopMangement By Naxi-"))
         self.label.setText(_translate("self", "Customer Name:"))
         self.groupBox.setTitle(_translate("self", "Tools"))
-        self.label_2.setText(_translate("self", "name:"))
-        # combo box
+       
    
         self.pushButtonAdd.setText(_translate("self", "Add"))
         __sortingEnabled = self.tableWidget.isSortingEnabled()
         self.tableWidget.setSortingEnabled(False)
-        # ----------------------------------------------------
+    
         self.tableWidget.setSortingEnabled(__sortingEnabled)
         self.pushbottunSave.setText(_translate("self", "Save"))
         self.menuFile.setTitle(_translate("self", "File"))

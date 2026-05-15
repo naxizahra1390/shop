@@ -114,7 +114,7 @@ class Ui_NewProduct(object):
         self.horizontalLayout.addItem(spacerItem1)
         self.pushButtonAdd = QtWidgets.QPushButton(self.widget2)
         self.pushButtonAdd.setObjectName("pushButtonAdd")
-        # self.pushButtonAdd.setEnabled(False)
+        
         self.horizontalLayout.addWidget(self.pushButtonAdd)
         spacerItem2 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.horizontalLayout.addItem(spacerItem2)

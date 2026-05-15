@@ -19,7 +19,7 @@ class Ui_ProductFind(object):
         pname = self.lineEdit_Pname.text().strip()
 
         font = QtGui.QFont()
-        font.setFamily("Poppins")  # Beautiful modern font
+        font.setFamily("Poppins")  
         font.setPointSize(11)
         self.label_Msg.setFont(font)
 
@@ -127,7 +127,7 @@ class Ui_ProductFind(object):
         self.pushButton_Search.setFont(font)
         self.pushButton_Search.setObjectName("pushButton_Search")
 
-        # ==================TABLE=========================
+       
         self.tableWidget_ProductFind = QtWidgets.QTableWidget(Dialog)
         self.tableWidget_ProductFind.setGeometry(QtCore.QRect(0, 100, 521, 521))
         self.tableWidget_ProductFind.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)

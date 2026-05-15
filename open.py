@@ -128,8 +128,7 @@ class Ui_Open(object):
         self.labelMSG.setText("")
 
 
-        #=============================================
-        # HERE IT IS 
+        
 
     
         self.mySignals()

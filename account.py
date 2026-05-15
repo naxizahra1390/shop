@@ -27,7 +27,7 @@ class Ui_Account(object):
         
         s = any([ch in special for ch in password])
         if not s:
-            return False , "Password needs --> #[]{_-*@<>$} <--"
+            return False , "Password needs --> #_-*@<>$<--"
         
         n = any([ch in d for ch in password])
         if not n :
@@ -65,9 +65,6 @@ class Ui_Account(object):
                         
                     except Exception as e:
                         self.label_msg.setText(f"Database error {e} ")   
-                        
-
-                   
 
         else:
 
